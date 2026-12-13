@@ -8,7 +8,7 @@ export const navLinks = [
   { label: "Nuestra tierra", href: "#tierra" },
   { label: "Las familias", href: "#familias" },
   { label: "El viaje", href: "#viaje" },
-  { label: "Comprar", href: "#comprar" },
+  { label: "Contacto", href: "#contacto" },
   { label: "Galería", href: "#galeria" },
 ]
 

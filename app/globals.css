@@ -123,3 +123,33 @@ html,body{overflow-x:clip;max-width:100%}
 .map-card strong{display:block;font-family:var(--font-display),serif;font-size:21px;color:var(--honey-300);margin-bottom:4px}
 .map-card p{margin:0;font-size:14px;line-height:1.55;color:rgba(251,246,238,.85)}
 .map-card button{position:absolute;top:8px;right:10px;background:none;border:0;color:var(--honey-300);font-size:24px;line-height:1;cursor:pointer}
+
+/* ===== Contacto estilo chat ===== */
+.contact2{position:relative;overflow:hidden;color:var(--cream-50);padding:clamp(80px,10vw,130px) 0}
+.contact2__bg{object-fit:cover}
+.contact2__veil{position:absolute;inset:0;background:linear-gradient(180deg,#1A0E08 0,transparent 14%,transparent 84%,#1A0E08 100%),linear-gradient(100deg,rgba(26,14,8,.92),rgba(26,14,8,.68) 55%,rgba(26,14,8,.88))}
+.contact2__grid{position:relative;display:grid;grid-template-columns:1fr minmax(0,520px);gap:clamp(30px,6vw,90px);align-items:center}
+.contact2__copy h2{font-family:var(--font-display),serif;font-size:clamp(40px,6vw,84px);line-height:.98;letter-spacing:-.045em;font-weight:500;margin:14px 0 18px}.contact2__copy h2 em{color:var(--honey-500)}
+.contact2__copy>p{font-size:17px;line-height:1.7;max-width:480px;color:rgba(251,246,238,.82)}
+.contact2__cards{list-style:none;padding:0;margin:28px 0 0;display:grid;gap:10px;max-width:440px}
+.contact2__cards a,.contact2__cards div{display:flex;flex-direction:column;gap:2px;padding:14px 18px;border:1px solid rgba(240,207,133,.28);border-radius:16px;background:rgba(255,255,255,.04);backdrop-filter:blur(6px);transition:.25s}
+.contact2__cards a:hover{border-color:var(--honey-500);background:rgba(217,164,65,.1)}
+.contact2__cards b{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--honey-300)}.contact2__cards span{font-size:15px}
+.chat{background:#F6EBDD;color:var(--cacao-900);border-radius:28px;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.45);display:flex;flex-direction:column}
+.chat__head{display:flex;gap:12px;align-items:center;padding:16px 20px;background:var(--cacao-900);color:var(--cream-50)}
+.chat__head img{border-radius:50%;object-fit:cover;border:1.5px solid var(--honey-300)}.chat__head strong{display:block;font-size:15px}.chat__head small{font-size:12px;color:var(--honey-300)}
+.chat__body{height:300px;overflow-y:auto;padding:18px;display:flex;flex-direction:column;gap:10px}
+.bubble{max-width:84%;padding:11px 15px;border-radius:18px;font-size:15px;line-height:1.5}
+.bubble--bot{align-self:flex-start;background:#fff;border-bottom-left-radius:5px;box-shadow:0 2px 8px rgba(92,58,33,.1)}
+.bubble--me{align-self:flex-end;background:var(--honey-500);color:var(--cacao-950);border-bottom-right-radius:5px}
+.typing{display:flex;gap:5px;padding:14px 16px}.typing i{width:7px;height:7px;border-radius:50%;background:var(--cacao-500);animation:typing 1s infinite}.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+@keyframes typing{0%,60%,100%{transform:translateY(0);opacity:.4}30%{transform:translateY(-5px);opacity:1}}
+.chat__fallback{align-self:flex-start;font-size:13px;color:var(--cacao-700);text-decoration:underline}
+.chat__chips{display:flex;flex-wrap:wrap;gap:8px;padding:12px 18px 4px}
+.chat__chips button{font:inherit;font-size:13px;padding:8px 13px;border-radius:999px;border:1px solid var(--honey-500);background:transparent;color:var(--cacao-700);cursor:pointer;transition:.2s}.chat__chips button:hover{background:var(--honey-500);color:var(--cacao-950)}
+.chat__form{display:flex;gap:10px;padding:14px 18px 18px}
+.chat__form textarea{flex:1;resize:none;font:inherit;font-size:15px;padding:12px 14px;border-radius:16px;border:1px solid rgba(92,58,33,.25);background:#fff;color:var(--cacao-900)}.chat__form textarea:focus{outline:2px solid var(--honey-500)}
+.chat__form button{width:50px;height:50px;border:0;border-radius:50%;background:var(--honey-500);color:var(--cacao-950);cursor:pointer;display:grid;place-items:center;align-self:flex-end;transition:.2s}.chat__form button:hover{transform:scale(1.07)}
+.chat__hint{margin:0;padding:0 20px 14px;font-size:13px;color:#a2432c}
+@media(max-width:900px){.contact2__grid{grid-template-columns:1fr}.chat__body{height:260px}}
+@media(prefers-reduced-motion:reduce){.typing i{animation:none}}

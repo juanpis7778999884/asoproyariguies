@@ -39,7 +39,7 @@ export default function SiteNav() {
         <BrandMark />
         <nav className="desktop-nav" aria-label="Navegación principal">
           {navLinks.map((link) => <a key={link.href} href={link.href}>{link.label}</a>)}
-          <a className="nav-quote" href={whatsappLink("Hola, quisiera conocer su cacao y recibir una cotización.")} target="_blank" rel="noreferrer">Cotizar <ArrowUpRight size={14} /></a>
+          <a className="nav-quote" href={whatsappLink("Hola, quisiera conocer su cacao y recibir una cotización.")} target="_blank" rel="noreferrer">Escríbenos <ArrowUpRight size={14} /></a>
         </nav>
         <button className="menu-toggle" type="button" aria-label={open ? "Cerrar menú" : "Abrir menú"} aria-expanded={open} onClick={() => setOpen(!open)}>{open ? <X /> : <Menu />}</button>
       </div>

@@ -1,8 +1,10 @@
 "use client"
 
+import { motion as fm } from "framer-motion"
+import { Send as SendIcon } from "lucide-react"
+import { ASSOCIATION_EMAIL as EMAIL, LOGO_SRC as LOGO } from "@/lib/content"
 import Image from "next/image"
 import { FormEvent, useEffect, useRef, useState } from "react"
-import { SackSent } from "./effects"
 import { ArrowLeft, ArrowRight, ArrowUpRight, Check, X } from "lucide-react"
 import { ASSOCIATION_EMAIL, whatsappLink } from "@/lib/content"
 
@@ -12,23 +14,66 @@ const galleryItems = [
   { src: "/fotos/paisaje-atardecer.webp", alt: "Atardecer sobre las lomas de cacao, con un camino de tierra y casas de campo", label: "Atardecer en la finca", shape: "" },
 ]
 
+const QUESTIONS = ["¿Dónde queda El Carmen de Chucurí?", "¿Cómo se cultiva el cacao?", "¿Quiénes son las familias productoras?", "Quiero dejar una sugerencia"]
+
 export function ContactSection() {
-  const [error, setError] = useState("")
-  const [sent, setSent] = useState(false)
-  function submit(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault()
-    const data = new FormData(event.currentTarget)
-    const name = String(data.get("name") ?? "").trim()
-    const phone = String(data.get("phone") ?? "").trim()
-    if (!name || !phone) { setError("Cuéntanos tu nombre y un número de contacto para continuar."); return }
-    const message = [`Hola, soy ${name}.`, data.get("company") ? `Empresa: ${data.get("company")}` : "", `Teléfono: ${phone}`, `Volumen de interés: ${data.get("volume")}`, data.get("message") ? `Mensaje: ${data.get("message")}` : ""].filter(Boolean).join("\n")
-    setError("")
-    window.open(whatsappLink(message), "_blank", "noopener,noreferrer")
-    setSent(true); setTimeout(() => setSent(false), 3200)
+  const [msgs, setMsgs] = useState<{ from: "bot" | "me"; text: string }[]>([
+    { from: "bot", text: "¡Hola! Somos ASOPROYARIGUIES, productores de cacao de El Carmen de Chucurí, Santander." },
+    { from: "bot", text: "¿Qué te gustaría saber? Escribe tu pregunta o sugerencia, o toca una de estas:" },
+  ])
+  const [text, setText] = useState("")
+  const [typing, setTyping] = useState(false)
+  const [hint, setHint] = useState(false)
+  const [link, setLink] = useState<string | null>(null)
+  const body = useRef<HTMLDivElement>(null)
+  const input = useRef<HTMLTextAreaElement>(null)
+  useEffect(() => { body.current?.scrollTo({ top: body.current.scrollHeight, behavior: "smooth" }) }, [msgs, typing])
+  function send(e?: FormEvent) {
+    e?.preventDefault()
+    const t = text.trim()
+    if (!t) { setHint(true); return }
+    setHint(false)
+    const url = whatsappLink(`Hola, ASOPROYARIGUIES. ${t}`)
+    window.open(url, "_blank", "noopener,noreferrer")
+    setLink(url)
+    setMsgs((m) => [...m, { from: "me", text: t }])
+    setText("")
+    setTyping(true)
+    setTimeout(() => {
+      setTyping(false)
+      setMsgs((m) => [...m, { from: "bot", text: "¡Gracias por escribirnos! Se abrió WhatsApp con tu mensaje: solo falta que lo envíes y te respondemos." }])
+    }, 1100)
   }
-  return <section id="comprar" className="contact section-pad"><div className="wrap contact__grid"><div className="contact__copy"><span className="eyebrow">Compra con nosotros · Directo al origen</span><h2>Compra directo<br/>a quienes lo <em>cultivan.</em></h2><p>Conectamos a compradores con las familias cacaoteras de El Carmen de Chucurí. Hablemos de lo que necesitas.</p><ul className="contact__benefits"><li><Check/>Trato cercano y directo con productores</li><li><Check/>Origen y trazabilidad desde la finca</li><li><Check/>Cacao cultivado con cuidado y conocimiento</li></ul><div className="contact__process"><span>01 <i>Cuéntanos qué necesitas</i></span><span>02 <i>Te enviamos cotización y muestra</i></span><span>03 <i>Coordinamos la entrega</i></span></div><a className="text-link text-link--light" href={`mailto:${ASSOCIATION_EMAIL}`}>O escríbenos por correo <ArrowUpRight size={16}/></a></div>
-    <form className="contact-form" onSubmit={submit} noValidate><div className="contact-form__top"><div><span>CONVERSEMOS</span><h3>Cuéntanos tu idea.</h3></div><span className="contact-form__mark">01 <i>/ 01</i></span></div><label>Nombre<input name="name" autoComplete="name" placeholder="Tu nombre" required/></label><label>Empresa <small>OPCIONAL</small><input name="company" autoComplete="organization" placeholder="Nombre de tu empresa"/></label><div className="contact-form__pair"><label>Teléfono / WhatsApp<input name="phone" type="tel" autoComplete="tel" placeholder="+57 300 000 0000" required/></label><label>Volumen de interés<select name="volume" defaultValue=""><option value="" disabled>Selecciona</option><option>Menos de 100 kg</option><option>100 a 500 kg</option><option>500 kg a 1 tonelada</option><option>Más de 1 tonelada</option></select></label></div><label>Mensaje <small>OPCIONAL</small><textarea name="message" rows={3} placeholder="Cuéntanos qué tienes en mente"/></label>{error && <p className="form-error" role="alert">{error}</p>}<button className="button button--gold contact-form__submit" type="submit">Enviar por WhatsApp <ArrowUpRight size={17}/></button><p className="contact-form__note">Se abrirá WhatsApp para que puedas revisar tu mensaje antes de enviarlo.</p><a className="contact-form__email" href={`mailto:${ASSOCIATION_EMAIL}?subject=${encodeURIComponent("Consulta sobre cacao de origen")}`}>Prefiero escribir por correo</a><SackSent show={sent}/></form>
-  </div></section>
+  return <section id="contacto" className="contact2">
+    <Image className="contact2__bg" src="/fotos/paisaje-neblina.webp" alt="" fill sizes="100vw" />
+    <div className="contact2__veil" />
+    <div className="wrap contact2__grid">
+      <div className="contact2__copy">
+        <span className="eyebrow">Escríbenos</span>
+        <h2>¿Te quedó una<br /><em>pregunta?</em></h2>
+        <p>Cuéntanos qué quieres saber del cacao de El Carmen de Chucurí, déjanos una sugerencia o simplemente un saludo.</p>
+        <ul className="contact2__cards">
+          <li><a href={whatsappLink("Hola, ASOPROYARIGUIES.")} target="_blank" rel="noopener noreferrer"><b>WhatsApp</b><span>Escríbenos directo</span></a></li>
+          <li><a href={`mailto:${EMAIL}`}><b>Correo</b><span>{EMAIL}</span></a></li>
+          <li><div><b>Ubicación</b><span>El Carmen de Chucurí, Santander</span></div></li>
+        </ul>
+      </div>
+      <div className="chat" role="region" aria-label="Chat con ASOPROYARIGUIES">
+        <div className="chat__head"><Image src={LOGO} alt="" width={44} height={44} unoptimized /><div><strong>ASOPROYARIGUIES</strong><small>Cacao de El Carmen de Chucurí</small></div></div>
+        <div className="chat__body" ref={body} aria-live="polite">
+          {msgs.map((m, i) => <fm.div key={i} className={`bubble bubble--${m.from}`} initial={{ opacity: 0, y: 10, scale: 0.96 }} animate={{ opacity: 1, y: 0, scale: 1 }} transition={{ duration: 0.3 }}>{m.text}</fm.div>)}
+          {typing && <div className="bubble bubble--bot typing" aria-label="Escribiendo"><i /><i /><i /></div>}
+          {link && !typing && <a className="chat__fallback" href={link} target="_blank" rel="noopener noreferrer">¿No se abrió WhatsApp? Toca aquí</a>}
+        </div>
+        <div className="chat__chips">{QUESTIONS.map((q) => <button type="button" key={q} onClick={() => { setText(q); setHint(false); input.current?.focus() }}>{q}</button>)}</div>
+        <form className="chat__form" onSubmit={send}>
+          <textarea ref={input} rows={2} value={text} onChange={(e) => setText(e.target.value)} onKeyDown={(e) => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); send() } }} placeholder="Escribe tu pregunta o sugerencia…" aria-label="Tu mensaje" />
+          <button type="submit" aria-label="Enviar por WhatsApp"><SendIcon size={20} /></button>
+        </form>
+        {hint && <p className="chat__hint">Escribe tu mensaje para poder enviarlo.</p>}
+      </div>
+    </div>
+  </section>
 }
 
 export function GallerySection() {

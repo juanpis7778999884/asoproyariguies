@@ -12,7 +12,7 @@ export default function Hero() {
         <span className="eyebrow"><MapPin size={13} /> El Carmen de Chucurí · Santander · Colombia</span>
         <h1>Del corazón de Santander,<br />el <em>cacao</em> que <em>enamora.</em></h1>
         <p className="hero__intro">Miles de familias cultivan, fermentan y secan con sus manos un cacao nacido en una de las tierras cacaoteras más importantes de Colombia.</p>
-        <div className="hero__actions"><a className="button button--gold" href={whatsappLink("Hola, quiero comprar cacao de El Carmen de Chucurí.")} target="_blank" rel="noreferrer">Quiero comprar cacao <ArrowUpRight size={17} /></a><a className="button button--outline" href="#tierra">Conoce nuestra historia <ArrowDown size={15} /></a></div>
+        <div className="hero__actions"><a className="button button--gold" href={whatsappLink("Hola, ASOPROYARIGUIES. Quisiera saber más sobre el cacao de El Carmen de Chucurí.")} target="_blank" rel="noreferrer">Escríbenos <ArrowUpRight size={17} /></a><a className="button button--outline" href="#tierra">Conoce nuestra historia <ArrowDown size={15} /></a></div>
         <div className="hero__trust"><span><Leaf /> Origen Chucurí</span><span><Sprout /> Cultivado por familias</span><span><span className="trust-dot" /> Trazabilidad</span></div>
       </div>
       <div className="hero__art"><div className="hero__art-glow"/><Beans/><CacaoPod/><span className="hero__art-caption">La cosecha guarda<br/>el pulso de la tierra.</span></div>
