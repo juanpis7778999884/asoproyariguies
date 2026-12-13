@@ -1,7 +1,7 @@
 "use client"
 
 import Image from "next/image"
-import { FormEvent, useEffect, useState } from "react"
+import { FormEvent, useEffect, useRef, useState } from "react"
 import { ArrowLeft, ArrowRight, ArrowUpRight, Check, X } from "lucide-react"
 import { ASSOCIATION_EMAIL, whatsappLink } from "@/lib/content"
 
@@ -31,6 +31,7 @@ export function ContactSection() {
 
 export function GallerySection() {
   const [active, setActive] = useState<number | null>(null)
+  const touchX = useRef<number | null>(null)
   const close = () => setActive(null)
   const move = (delta: number) => setActive((index) => index === null ? null : (index + delta + galleryItems.length) % galleryItems.length)
   useEffect(() => {
@@ -46,5 +47,5 @@ export function GallerySection() {
   }, [active])
   return <section id="galeria" className="gallery section-pad"><div className="wrap"><div className="gallery__heading"><div><span className="eyebrow eyebrow--green">Galería · Una mirada de cerca</span><h2>Mirada de<br/>nuestra <em>tierra.</em></h2></div><p>La memoria de un lugar vive en sus paisajes, en sus frutos y en las manos que los cuidan.</p></div>
     <div className="gallery-grid">{galleryItems.map((item,index)=><button className={`gallery-item ${item.shape}`} key={`${item.label}-${index}`} onClick={()=>setActive(index)} aria-label={`Abrir imagen: ${item.label}`}><Image src={item.src} alt={item.alt} fill sizes="(max-width: 700px) 90vw, 45vw"/><span>{item.label} <ArrowUpRight size={15}/></span></button>)}</div>
-  </div>{active !== null && <div className="lightbox" role="dialog" aria-modal="true" aria-label="Galería de imágenes" onClick={close} onKeyDown={(e)=>{if(e.key==="Escape")close();if(e.key==="ArrowRight")move(1);if(e.key==="ArrowLeft")move(-1)}} tabIndex={-1}><button className="lightbox__close" aria-label="Cerrar galería" onClick={close}><X/></button><button className="lightbox__arrow lightbox__arrow--left" aria-label="Imagen anterior" onClick={(e)=>{e.stopPropagation();move(-1)}}><ArrowLeft/></button><div className="lightbox__image" onClick={(e)=>e.stopPropagation()}><Image src={galleryItems[active].src} alt={galleryItems[active].alt} fill sizes="90vw"/><span>{galleryItems[active].label}</span></div><button className="lightbox__arrow lightbox__arrow--right" aria-label="Imagen siguiente" onClick={(e)=>{e.stopPropagation();move(1)}}><ArrowRight/></button></div>}</section>
+  </div>{active !== null && <div className="lightbox" role="dialog" aria-modal="true" aria-label="Galería de imágenes" onTouchStart={(e)=>{touchX.current=e.touches[0].clientX}} onTouchEnd={(e)=>{if(touchX.current===null)return;const dx=e.changedTouches[0].clientX-touchX.current;touchX.current=null;if(Math.abs(dx)>50)move(dx<0?1:-1)}} onClick={close} onKeyDown={(e)=>{if(e.key==="Escape")close();if(e.key==="ArrowRight")move(1);if(e.key==="ArrowLeft")move(-1)}} tabIndex={-1}><button className="lightbox__close" aria-label="Cerrar galería" onClick={close}><X/></button><button className="lightbox__arrow lightbox__arrow--left" aria-label="Imagen anterior" onClick={(e)=>{e.stopPropagation();move(-1)}}><ArrowLeft/></button><div className="lightbox__image" onClick={(e)=>e.stopPropagation()}><Image src={galleryItems[active].src} alt={galleryItems[active].alt} fill sizes="90vw"/><span>{galleryItems[active].label}</span></div><button className="lightbox__arrow lightbox__arrow--right" aria-label="Imagen siguiente" onClick={(e)=>{e.stopPropagation();move(1)}}><ArrowRight/></button></div>}</section>
 }

@@ -1,6 +1,7 @@
 export const WHATSAPP_NUMBER = "57XXXXXXXXXX"
 export const ASSOCIATION_EMAIL = "correo@asoprovariguies.org"
-export const LOGO_SRC = "https://hebbkx1anhila5yf.public.blob.vercel-storage.com/293107677_568647724908396_3716167520753026572_n-z7V2ajDU0g3EQ2wTfxoIz3Sf7Ae2Rj.jpg"
+export const LOGO_SRC = "/logo-asoprovariguies.jpg"
+export const INSTAGRAM_URL = "https://www.instagram.com/" // REEMPLAZAR CON EL INSTAGRAM REAL
 
 export const navLinks = [
   { label: "Inicio", href: "#inicio" },
@@ -8,6 +9,7 @@ export const navLinks = [
   { label: "Las familias", href: "#familias" },
   { label: "El viaje", href: "#viaje" },
   { label: "Nuestro cacao", href: "#cacao" },
+  { label: "Comprar", href: "#comprar" },
   { label: "Galería", href: "#galeria" },
 ]
 
@@ -26,10 +28,10 @@ export const processStages = [
 ]
 
 export const placeholders = [
-  { label: "Familias productoras", value: "—" }, // REEMPLAZAR CON DATOS REALES
-  { label: "Hectáreas cultivadas", value: "—" }, // REEMPLAZAR CON DATOS REALES
-  { label: "Toneladas al año", value: "—" }, // REEMPLAZAR CON DATOS REALES
-  { label: "Años de tradición", value: "—" }, // REEMPLAZAR CON DATOS REALES
+  { label: "Familias productoras", value: null as number | null }, // REEMPLAZAR CON DATOS REALES
+  { label: "Hectáreas cultivadas", value: null as number | null }, // REEMPLAZAR CON DATOS REALES
+  { label: "Toneladas al año", value: null as number | null }, // REEMPLAZAR CON DATOS REALES
+  { label: "Años de tradición", value: null as number | null }, // REEMPLAZAR CON DATOS REALES
 ]
 
 export function whatsappLink(message: string) {
