@@ -6,10 +6,10 @@ import { ArrowLeft, ArrowRight, ArrowUpRight, Check, X } from "lucide-react"
 import { ASSOCIATION_EMAIL, whatsappLink } from "@/lib/content"
 
 const galleryItems = [
-  { src: "/cacao-montana.png", alt: "Montañas y cultivos de cacao en Santander", label: "Nuestra tierra", shape: "gallery-item--wide" },
-  { src: "/cacao-cosecha.png", alt: "Cosecha manual del cacao en una finca", label: "Manos que cultivan", shape: "gallery-item--tall" },
-  { src: "/cacao-cosecha.png", alt: "Detalle de una mazorca de cacao y sus hojas", label: "El fruto", shape: "" },
-  { src: "/cacao-montana.png", alt: "Sendero entre montañas de la región cacaotera", label: "Camino de origen", shape: "gallery-item--wide" },
+  { src: "/fotos/secado.webp", alt: "Secado del cacao al sol sobre camas de madera, con las montañas de fondo", label: "Secado al sol", shape: "gallery-item--wide" },
+  { src: "/fotos/cosecha.webp", alt: "Cosecha de mazorcas de cacao en la finca", label: "Manos que cultivan", shape: "gallery-item--tall" },
+  { src: "/fotos/seleccion.webp", alt: "Selección manual de granos de cacao secos", label: "Grano a grano", shape: "" },
+  { src: "/fotos/fermentacion.webp", alt: "Fermentación del cacao en cajones de madera", label: "Donde nace el aroma", shape: "gallery-item--wide" },
 ]
 
 export function ContactSection() {

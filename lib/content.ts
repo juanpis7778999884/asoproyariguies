@@ -8,7 +8,6 @@ export const navLinks = [
   { label: "Nuestra tierra", href: "#tierra" },
   { label: "Las familias", href: "#familias" },
   { label: "El viaje", href: "#viaje" },
-  { label: "Nuestro cacao", href: "#cacao" },
   { label: "Comprar", href: "#comprar" },
   { label: "Galería", href: "#galeria" },
 ]
@@ -20,11 +19,11 @@ export const products = [
 ]
 
 export const processStages = [
-  { title: "Cosecha", copy: "Con machete y paciencia, las familias cortan la mazorca madura del árbol.", icon: "01", image: "/cacao-cosecha.png" },
-  { title: "Fermentación", copy: "Las semillas reposan en cajones durante días. Aquí nace el aroma y el sabor.", icon: "02", image: "/cacao-cosecha.png" },
-  { title: "Secado", copy: "El sol de Santander seca el grano lentamente, cuidado a mano.", icon: "03", image: "/cacao-montana.png" },
-  { title: "Selección", copy: "Cada grano se revisa para entregar solo calidad.", icon: "04", image: "/cacao-cosecha.png" },
-  { title: "Empaque", copy: "Listo para viajar de nuestras montañas a tu mesa.", icon: "05", image: "/cacao-montana.png" },
+  { title: "Cosecha", copy: "Con tijera de podar y paciencia, las familias cortan la mazorca madura del árbol.", icon: "01", image: "/fotos/cosecha.webp", alt: "Un campesino sonriente corta una mazorca de cacao madura con tijeras de podar" },
+  { title: "Fermentación", copy: "Las semillas reposan en cajones durante días. Aquí nace el aroma y el sabor.", icon: "02", image: "/fotos/fermentacion.webp", alt: "Granos de cacao con su pulpa blanca fermentando en cajones de madera cubiertos con hojas" },
+  { title: "Secado", copy: "El sol de Santander seca el grano lentamente, cuidado a mano.", icon: "03", image: "/fotos/secado.webp", alt: "Un hombre remueve con un rastrillo los granos de cacao que se secan al sol sobre camas de madera" },
+  { title: "Selección", copy: "Cada grano se revisa para entregar solo calidad.", icon: "04", image: "/fotos/seleccion.webp", alt: "Una mujer revisa a mano los granos de cacao secos en una batea de bejuco" },
+  { title: "Empaque", copy: "Listo para viajar de nuestras montañas a tu mesa.", icon: "05", image: "", alt: "" },
 ]
 
 export const placeholders = [
