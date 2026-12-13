@@ -2,6 +2,7 @@
 
 import Image from "next/image"
 import { FormEvent, useEffect, useRef, useState } from "react"
+import { SackSent } from "./effects"
 import { ArrowLeft, ArrowRight, ArrowUpRight, Check, X } from "lucide-react"
 import { ASSOCIATION_EMAIL, whatsappLink } from "@/lib/content"
 
@@ -13,6 +14,7 @@ const galleryItems = [
 
 export function ContactSection() {
   const [error, setError] = useState("")
+  const [sent, setSent] = useState(false)
   function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
     const data = new FormData(event.currentTarget)
@@ -22,9 +24,10 @@ export function ContactSection() {
     const message = [`Hola, soy ${name}.`, data.get("company") ? `Empresa: ${data.get("company")}` : "", `Teléfono: ${phone}`, `Volumen de interés: ${data.get("volume")}`, data.get("message") ? `Mensaje: ${data.get("message")}` : ""].filter(Boolean).join("\n")
     setError("")
     window.open(whatsappLink(message), "_blank", "noopener,noreferrer")
+    setSent(true); setTimeout(() => setSent(false), 3200)
   }
   return <section id="comprar" className="contact section-pad"><div className="wrap contact__grid"><div className="contact__copy"><span className="eyebrow">Compra con nosotros · Directo al origen</span><h2>Compra directo<br/>a quienes lo <em>cultivan.</em></h2><p>Conectamos a compradores con las familias cacaoteras de El Carmen de Chucurí. Hablemos de lo que necesitas.</p><ul className="contact__benefits"><li><Check/>Trato cercano y directo con productores</li><li><Check/>Origen y trazabilidad desde la finca</li><li><Check/>Cacao cultivado con cuidado y conocimiento</li></ul><div className="contact__process"><span>01 <i>Cuéntanos qué necesitas</i></span><span>02 <i>Te enviamos cotización y muestra</i></span><span>03 <i>Coordinamos la entrega</i></span></div><a className="text-link text-link--light" href={`mailto:${ASSOCIATION_EMAIL}`}>O escríbenos por correo <ArrowUpRight size={16}/></a></div>
-    <form className="contact-form" onSubmit={submit} noValidate><div className="contact-form__top"><div><span>CONVERSEMOS</span><h3>Cuéntanos tu idea.</h3></div><span className="contact-form__mark">01 <i>/ 01</i></span></div><label>Nombre<input name="name" autoComplete="name" placeholder="Tu nombre" required/></label><label>Empresa <small>OPCIONAL</small><input name="company" autoComplete="organization" placeholder="Nombre de tu empresa"/></label><div className="contact-form__pair"><label>Teléfono / WhatsApp<input name="phone" type="tel" autoComplete="tel" placeholder="+57 300 000 0000" required/></label><label>Volumen de interés<select name="volume" defaultValue=""><option value="" disabled>Selecciona</option><option>Menos de 100 kg</option><option>100 a 500 kg</option><option>500 kg a 1 tonelada</option><option>Más de 1 tonelada</option></select></label></div><label>Mensaje <small>OPCIONAL</small><textarea name="message" rows={3} placeholder="Cuéntanos qué tienes en mente"/></label>{error && <p className="form-error" role="alert">{error}</p>}<button className="button button--gold contact-form__submit" type="submit">Enviar por WhatsApp <ArrowUpRight size={17}/></button><p className="contact-form__note">Se abrirá WhatsApp para que puedas revisar tu mensaje antes de enviarlo.</p><a className="contact-form__email" href={`mailto:${ASSOCIATION_EMAIL}?subject=${encodeURIComponent("Consulta sobre cacao de origen")}`}>Prefiero escribir por correo</a></form>
+    <form className="contact-form" onSubmit={submit} noValidate><div className="contact-form__top"><div><span>CONVERSEMOS</span><h3>Cuéntanos tu idea.</h3></div><span className="contact-form__mark">01 <i>/ 01</i></span></div><label>Nombre<input name="name" autoComplete="name" placeholder="Tu nombre" required/></label><label>Empresa <small>OPCIONAL</small><input name="company" autoComplete="organization" placeholder="Nombre de tu empresa"/></label><div className="contact-form__pair"><label>Teléfono / WhatsApp<input name="phone" type="tel" autoComplete="tel" placeholder="+57 300 000 0000" required/></label><label>Volumen de interés<select name="volume" defaultValue=""><option value="" disabled>Selecciona</option><option>Menos de 100 kg</option><option>100 a 500 kg</option><option>500 kg a 1 tonelada</option><option>Más de 1 tonelada</option></select></label></div><label>Mensaje <small>OPCIONAL</small><textarea name="message" rows={3} placeholder="Cuéntanos qué tienes en mente"/></label>{error && <p className="form-error" role="alert">{error}</p>}<button className="button button--gold contact-form__submit" type="submit">Enviar por WhatsApp <ArrowUpRight size={17}/></button><p className="contact-form__note">Se abrirá WhatsApp para que puedas revisar tu mensaje antes de enviarlo.</p><a className="contact-form__email" href={`mailto:${ASSOCIATION_EMAIL}?subject=${encodeURIComponent("Consulta sobre cacao de origen")}`}>Prefiero escribir por correo</a><SackSent show={sent}/></form>
   </div></section>
 }
 

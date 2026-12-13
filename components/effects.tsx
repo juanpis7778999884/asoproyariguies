@@ -4,7 +4,7 @@ import Image from "next/image"
 import { useEffect, useRef, useState } from "react"
 import type { ReactNode } from "react"
 import { AnimatePresence, MotionValue, animate, motion, useInView, useReducedMotion, useScroll, useSpring, useTransform } from "framer-motion"
-import { LOGO_SRC } from "@/lib/content"
+import { LOGO_SRC, navLinks } from "@/lib/content"
 
 /** Pantalla de entrada: logo + hoja que se dibuja. Se omite con movimiento reducido. */
 export function Splash() {
@@ -136,4 +136,53 @@ export function CursorRing() {
     return () => { window.removeEventListener("pointermove", move); cancelAnimationFrame(raf) }
   }, [])
   return <div ref={ref} className="cursor-ring" aria-hidden="true" />
+}
+
+/** Montañas en capas con parallax y un sol que sube detrás. */
+export function Mountains() {
+  const ref = useRef<HTMLDivElement>(null)
+  const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end start"] })
+  const far = useTransform(scrollYProgress, [0, 1], ["-3%", "3%"])
+  const mid = useTransform(scrollYProgress, [0, 1], ["4%", "-4%"])
+  const near = useTransform(scrollYProgress, [0, 1], ["-8%", "8%"])
+  const sun = useTransform(scrollYProgress, [0, 0.7], [70, -20])
+  return (
+    <div ref={ref} className="mountains" aria-hidden="true">
+      <motion.i className="mt-sun" style={{ y: sun }} />
+      <motion.svg className="mt" style={{ x: far }} viewBox="0 0 1440 200" preserveAspectRatio="none"><path d="M0 120L120 70L230 105L360 40L480 95L610 55L760 110L900 50L1040 100L1180 60L1310 95L1440 70V200H0Z" fill="rgba(124,179,66,.30)" /></motion.svg>
+      <motion.svg className="mt" style={{ x: mid }} viewBox="0 0 1440 200" preserveAspectRatio="none"><path d="M0 150L140 100L260 135L400 80L540 130L690 90L830 140L980 85L1120 135L1260 100L1440 140V200H0Z" fill="rgba(46,125,50,.34)" /></motion.svg>
+      <motion.svg className="mt" style={{ x: near }} viewBox="0 0 1440 200" preserveAspectRatio="none"><path d="M0 185C180 140 300 190 470 160C640 130 760 190 940 165C1120 140 1260 185 1440 160V200H0Z" fill="#F6EBDD" /></motion.svg>
+    </div>
+  )
+}
+
+/** Puntos laterales (granos) que muestran en qué sección vas. Solo escritorio. */
+export function SectionDots() {
+  const [active, setActive] = useState("inicio")
+  useEffect(() => {
+    const els = navLinks.map((l) => document.querySelector(l.href)).filter(Boolean) as Element[]
+    const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) setActive(e.target.id) }), { rootMargin: "-45% 0px -50% 0px" })
+    els.forEach((e) => io.observe(e))
+    return () => io.disconnect()
+  }, [])
+  return <nav className="dots" aria-label="Secciones">{navLinks.map((l) => <a key={l.href} href={l.href} className={active === l.href.slice(1) ? "on" : ""} aria-label={l.label}><i /><span>{l.label}</span></a>)}</nav>
+}
+
+/** Granos que caen en un costal al enviar el formulario. */
+export function SackSent({ show }: { show: boolean }) {
+  return (
+    <AnimatePresence>
+      {show && (
+        <motion.div className="sent" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} role="status">
+          <svg viewBox="60 0 180 230" width="150" fill="none" stroke="#D9A441" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+            <path d="M92 92c-14 32-30 64-22 118 44 16 116 16 160 0 8-54-8-86-22-118z" /><path d="M120 66c12 12 48 12 60 0l12 26H108z" />
+            {[122, 136, 150, 164, 178, 142, 158, 130, 170].map((x, i) => (
+              <motion.ellipse key={i} cx={x} cy="14" rx="7" ry="10" fill="#D9A441" initial={{ y: 0, opacity: 0 }} animate={{ y: 100 + (i % 3) * 12, opacity: [0, 1, 1, 0] }} transition={{ duration: 1.2, delay: i * 0.16, ease: "easeIn" }} />
+            ))}
+          </svg>
+          <p>¡Listo! Tu mensaje va en camino a WhatsApp.</p>
+        </motion.div>
+      )}
+    </AnimatePresence>
+  )
 }

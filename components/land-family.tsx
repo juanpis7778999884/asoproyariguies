@@ -2,7 +2,7 @@ import Image from "next/image"
 import { ArrowUpRight, MoveUpRight } from "lucide-react"
 import { placeholders, whatsappLink } from "@/lib/content"
 import SantanderMap from "./santander-map"
-import { Counter, FillQuote } from "./effects"
+import { Counter, FillQuote, Mountains } from "./effects"
 
 export function LandSection() {
   return <section className="land section-pad" id="tierra"><div className="wrap land__grid">
@@ -10,7 +10,7 @@ export function LandSection() {
       <div className="land__quote"><span>“</span><p>Segundo mayor productor<br/>de cacao de Santander</p><small>EL CARMEN DE CHUCURÍ</small></div>
     </div>
     <div className="land__visual"><SantanderMap/><div className="land__seal"><span>CHUCURÍ</span><i>•</i><span>SANTANDER</span></div><div className="land__coords">El origen<br/>Chucurí</div></div>
-  </div></section>
+  </div><Mountains/></section>
 }
 
 export function FamiliesSection() {

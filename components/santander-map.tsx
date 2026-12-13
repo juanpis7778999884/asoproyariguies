@@ -1,15 +1,20 @@
 "use client"
 
 import { useState } from "react"
-import { motion } from "framer-motion"
+import { AnimatePresence, motion } from "framer-motion"
 import data from "@/lib/santander-map.json"
 
 // Límites municipales reales (DANE, Marco Geoestadístico Nacional 2018), simplificados.
 const FIX: Record<string, string> = { "El Carmen de Chucuri": "El Carmen de Chucurí" }
 const label = (n: string) => FIX[n] ?? n
+const INFO = {
+  carmen: { t: "El Carmen de Chucurí", p: "Segundo mayor productor de cacao de Santander y, junto con San Vicente de Chucurí, referente nacional del cacao. Aquí nace nuestro cacao." },
+  vicente: { t: "San Vicente de Chucurí", p: "Junto con El Carmen de Chucurí, uno de los mayores productores de cacao del país." },
+} as const
 
 export default function SantanderMap() {
   const [hover, setHover] = useState<string | null>(null)
+  const [sel, setSel] = useState<"carmen" | "vicente" | null>(null)
   const carmen = data.m.find((x) => x.k === "carmen")
   const vicente = data.m.find((x) => x.k === "vicente")
   return (
@@ -17,7 +22,7 @@ export default function SantanderMap() {
       <svg viewBox={`0 0 ${data.w} ${data.h}`} role="img" aria-label="Mapa de Santander por municipios, con El Carmen de Chucurí y San Vicente de Chucurí resaltados">
         <motion.g initial={{ opacity: 0 }} whileInView={{ opacity: 1 }} viewport={{ once: true, amount: 0.3 }} transition={{ duration: 1.2 }}>
           {data.m.map((m) => (
-            <path key={m.n} d={m.d} className={`muni ${m.k ? "muni--" + m.k : ""}`} onPointerEnter={() => setHover(label(m.n))} onPointerLeave={() => setHover(null)} onClick={() => setHover(label(m.n))} />
+            <path key={m.n} d={m.d} className={`muni ${m.k ? "muni--" + m.k : ""}`} onPointerEnter={() => setHover(label(m.n))} onPointerLeave={() => setHover(null)} onClick={() => { setHover(label(m.n)); if (m.k) setSel(m.k as "carmen" | "vicente") }} />
           ))}
         </motion.g>
         <motion.path d={data.outline} fill="none" stroke="#D9A441" strokeWidth="2.4" strokeLinejoin="round" pointerEvents="none"
@@ -35,7 +40,15 @@ export default function SantanderMap() {
           </motion.g>
         )}
       </svg>
-      <p className="map-caption">{hover ?? "Santander · 87 municipios. Toca uno para ver su nombre."}</p>
+      <p className="map-caption">{hover ?? "Santander · 87 municipios. Toca el dorado o el verde para conocer más."}</p>
+      <AnimatePresence mode="wait">
+        {sel && (
+          <motion.div key={sel} className="map-card" initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }}>
+            <button type="button" aria-label="Cerrar" onClick={() => setSel(null)}>×</button>
+            <strong>{INFO[sel].t}</strong><p>{INFO[sel].p}</p>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </div>
   )
 }

@@ -5,10 +5,10 @@ import Journey from "@/components/journey"
 import { ContactSection, GallerySection } from "@/components/contact-gallery"
 import Footer, { FloatingWhatsApp } from "@/components/footer"
 import Reveal from "@/components/reveal"
-import { CursorGlow, CursorRing, Divider, Marquee, SkyTint, Splash } from "@/components/effects"
+import { CursorGlow, CursorRing, Divider, Marquee, SectionDots, SkyTint, Splash } from "@/components/effects"
 
 export default function Home() {
-  return <><Splash/><SkyTint/><CursorGlow/><CursorRing/><SiteNav/><main>
+  return <><Splash/><SkyTint/><CursorGlow/><CursorRing/><SectionDots/><SiteNav/><main>
     <Hero/>
     <Divider from="#1A0E08" to="#F6EBDD"/><Reveal><LandSection/></Reveal>
     <Divider from="#F6EBDD" to="#2B1810"/><Reveal><FamiliesSection/></Reveal>
