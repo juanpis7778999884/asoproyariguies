@@ -23,7 +23,7 @@ export const processStages = [
   { title: "Fermentación", copy: "Las semillas reposan en cajones durante días. Aquí nace el aroma y el sabor.", icon: "02", image: "/fotos/fermentacion.webp", alt: "Granos de cacao con su pulpa blanca fermentando en cajones de madera cubiertos con hojas" },
   { title: "Secado", copy: "El sol de Santander seca el grano lentamente, cuidado a mano.", icon: "03", image: "/fotos/secado.webp", alt: "Un hombre remueve con un rastrillo los granos de cacao que se secan al sol sobre camas de madera" },
   { title: "Selección", copy: "Cada grano se revisa para entregar solo calidad.", icon: "04", image: "/fotos/seleccion.webp", alt: "Una mujer revisa a mano los granos de cacao secos en una batea de bejuco" },
-  { title: "Empaque", copy: "Listo para viajar de nuestras montañas a tu mesa.", icon: "05", image: "", alt: "" },
+  { title: "Empaque", copy: "Listo para viajar de nuestras montañas a tu mesa.", icon: "05", image: "/fotos/empaque.webp", alt: "Bolsa de cacao de origen en papel kraft sobre una mesa de madera, con costales de yute y granos de cacao" },
 ]
 
 export const placeholders = [

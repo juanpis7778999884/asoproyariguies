@@ -6,10 +6,9 @@ import { ArrowLeft, ArrowRight, ArrowUpRight, Check, X } from "lucide-react"
 import { ASSOCIATION_EMAIL, whatsappLink } from "@/lib/content"
 
 const galleryItems = [
-  { src: "/fotos/secado.webp", alt: "Secado del cacao al sol sobre camas de madera, con las montañas de fondo", label: "Secado al sol", shape: "gallery-item--wide" },
-  { src: "/fotos/cosecha.webp", alt: "Cosecha de mazorcas de cacao en la finca", label: "Manos que cultivan", shape: "gallery-item--tall" },
-  { src: "/fotos/seleccion.webp", alt: "Selección manual de granos de cacao secos", label: "Grano a grano", shape: "" },
-  { src: "/fotos/fermentacion.webp", alt: "Fermentación del cacao en cajones de madera", label: "Donde nace el aroma", shape: "gallery-item--wide" },
+  { src: "/fotos/paisaje-neblina.webp", alt: "Cacaotales entre colinas verdes y neblina, con un río y casas campesinas al fondo", label: "Entre neblina y cacaotales", shape: "gallery-item--wide" },
+  { src: "/fotos/paisaje-rio.webp", alt: "Cultivo de cacao al amanecer con una finca y un río entre la vegetación", label: "Una finca junto al río", shape: "" },
+  { src: "/fotos/paisaje-atardecer.webp", alt: "Atardecer sobre las lomas de cacao, con un camino de tierra y casas de campo", label: "Atardecer en la finca", shape: "" },
 ]
 
 export function ContactSection() {
