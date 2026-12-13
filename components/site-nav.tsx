@@ -7,9 +7,9 @@ import { LOGO_SRC, navLinks, whatsappLink } from "@/lib/content"
 
 export function BrandMark({ compact = false }: { compact?: boolean }) {
   return (
-    <a className="brand-mark" href="#inicio" aria-label="ASOPROVARIGUIES, volver al inicio">
-      <Image src={LOGO_SRC} alt="Logo de ASOPROVARIGUIES" width={compact ? 43 : 48} height={48} unoptimized className="brand-mark__image" />
-      <span className="brand-mark__name">ASOPRO<span>VARIGUIES</span><small>Cacao de origen · Santander</small></span>
+    <a className="brand-mark" href="#inicio" aria-label="ASOPROYARIGUIES, volver al inicio">
+      <Image src={LOGO_SRC} alt="Logo de ASOPROYARIGUIES" width={compact ? 43 : 48} height={48} unoptimized className="brand-mark__image" />
+      <span className="brand-mark__name">ASOPRO<span>YARIGUIES</span><small>Cacao de origen · Santander</small></span>
     </a>
   )
 }

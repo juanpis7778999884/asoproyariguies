@@ -1,6 +1,6 @@
 export const WHATSAPP_NUMBER = "57XXXXXXXXXX"
-export const ASSOCIATION_EMAIL = "correo@asoprovariguies.org"
-export const LOGO_SRC = "/logo-asoprovariguies.jpg"
+export const ASSOCIATION_EMAIL = "correo@asoproyariguies.org"
+export const LOGO_SRC = "/logo-asoproyariguies.jpg"
 export const INSTAGRAM_URL = "https://www.instagram.com/" // REEMPLAZAR CON EL INSTAGRAM REAL
 
 export const navLinks = [

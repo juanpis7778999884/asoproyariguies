@@ -6,14 +6,14 @@ import Products from "@/components/products"
 import { ContactSection, GallerySection } from "@/components/contact-gallery"
 import Footer, { FloatingWhatsApp } from "@/components/footer"
 import Reveal from "@/components/reveal"
-import { CursorGlow, Divider, Splash } from "@/components/effects"
+import { CursorGlow, CursorRing, Divider, Marquee, SkyTint, Splash } from "@/components/effects"
 
 export default function Home() {
-  return <><Splash/><CursorGlow/><SiteNav/><main>
+  return <><Splash/><SkyTint/><CursorGlow/><CursorRing/><SiteNav/><main>
     <Hero/>
     <Divider from="#1A0E08" to="#F6EBDD"/><Reveal><LandSection/></Reveal>
     <Divider from="#F6EBDD" to="#2B1810"/><Reveal><FamiliesSection/></Reveal>
-    <Divider from="#2B1810" to="#f2e7d5"/><Journey/>
+    <Divider from="#2B1810" to="#f2e7d5"/><Journey/><Marquee/>
     <Divider from="#f2e7d5" to="#FBF6EE"/><Reveal><Products/></Reveal>
     <Divider from="#FBF6EE" to="#1A0E08"/><Reveal><ContactSection/></Reveal>
     <Divider from="#1A0E08" to="#F6EBDD"/><Reveal><GallerySection/></Reveal>

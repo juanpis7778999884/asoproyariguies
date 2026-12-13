@@ -1,19 +1,31 @@
 "use client"
 
-import Image from "next/image"
-import { useRef } from "react"
-import { motion, useScroll, useSpring } from "framer-motion"
-import { ArrowDownRight, ArrowRight } from "lucide-react"
+import { useRef, useState } from "react"
+import { AnimatePresence, motion, useMotionValueEvent, useScroll, useSpring, useTransform } from "framer-motion"
 import { processStages } from "@/lib/content"
+import { ARTS } from "./journey-art"
 
 export default function Journey() {
   const ref = useRef<HTMLElement>(null)
-  const { scrollYProgress } = useScroll({ target: ref, offset: ["start 65%", "end 75%"] })
-  const scaleX = useSpring(scrollYProgress, { stiffness: 90, damping: 24 })
-  return <section ref={ref} id="viaje" className="journey section-pad"><div className="wrap">
-    <div className="journey__head"><div><span className="eyebrow eyebrow--green">De la mazorca a tu mano</span><h2>El viaje<br/>del <em>cacao.</em></h2></div><p>Una transformación que no se apresura. Cada paso suma el cuidado de las familias y el carácter de nuestras montañas.</p></div>
-    <div className="journey__line"><motion.div className="journey__fill" style={{ scaleX }} /><span/><span/><span/><span/><span/></div>
-    <div className="journey__steps">{processStages.map((stage,index)=><motion.article className="journey-card" key={stage.title} initial={{ opacity: 0, y: 36 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.25 }} transition={{ duration: 0.7, delay: index * 0.1, ease: [0.22, 1, 0.36, 1] }}><div className="journey-card__number">{stage.icon}</div><div className="journey-card__image"><Image src={stage.image} alt={`${stage.title}: proceso del cacao en Santander`} fill sizes="(max-width: 700px) 80vw, 24vw"/><span className="journey-card__step">PASO {stage.icon}</span></div><h3>{stage.title}</h3><p>{stage.copy}</p><ArrowDownRight className="journey-card__arrow" size={22}/></motion.article>)}</div>
-    <div className="journey__end"><span>El origen se siente en cada grano.</span><ArrowRight size={20}/></div>
-  </div></section>
+  const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end end"] })
+  const [idx, setIdx] = useState(0)
+  useMotionValueEvent(scrollYProgress, "change", (v) => setIdx(Math.min(processStages.length - 1, Math.floor(v * processStages.length))))
+  const bg = useTransform(scrollYProgress, [0, 0.2, 0.4, 0.6, 0.8, 1], ["#f2e7d5", "#E8EFD3", "#F3E1B5", "#F7D88F", "#E3C196", "#f2e7d5"])
+  const fill = useSpring(scrollYProgress, { stiffness: 90, damping: 24 })
+  const bean = useTransform(fill, [0, 1], ["0%", "100%"])
+  const stage = processStages[idx]
+  const Art = ARTS[idx]
+  return <motion.section ref={ref} id="viaje" className="journey journey--pinned" style={{ background: bg }}>
+    <div className="journey__stick wrap">
+      <div className="journey__head"><div><span className="eyebrow eyebrow--green">De la mazorca a tu mano</span><h2>El viaje del <em>cacao.</em></h2></div><p>Desliza y acompaña al grano, paso a paso, desde el árbol hasta tu mesa.</p></div>
+      <AnimatePresence mode="wait">
+        <motion.div key={idx} className="journey__stage" initial={{ opacity: 0, y: 28 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -20 }} transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}>
+          <div className="journey__text"><div className="journey__num">{stage.icon}</div><h3>{stage.title}</h3><p>{stage.copy}</p></div>
+          <div className="journey__art"><Art /></div>
+        </motion.div>
+      </AnimatePresence>
+      <div><div className="journey__vine"><motion.i className="journey__vinefill" style={{ scaleX: fill }} /><motion.b className="journey__bean" style={{ left: bean }} /></div>
+        <div className="journey__vine-labels">{processStages.map((s, i) => <span key={s.title} style={{ opacity: i === idx ? 1 : 0.4, fontWeight: i === idx ? 700 : 400 }}>{s.title}</span>)}</div></div>
+    </div>
+  </motion.section>
 }

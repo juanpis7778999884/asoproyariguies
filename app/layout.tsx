@@ -7,10 +7,10 @@ const fraunces = Fraunces({ subsets: ['latin'], variable: '--font-display', disp
 const dmSans = DM_Sans({ subsets: ['latin'], variable: '--font-body', display: 'swap' })
 
 export const metadata: Metadata = {
-  title: 'ASOPROVARIGUIES | Cacao de El Carmen de Chucurí, Santander',
-  description: 'Cacao de origen cultivado por las familias de El Carmen de Chucurí, Santander. Conoce nuestra tierra y cotiza directo con ASOPROVARIGUIES.',
+  title: 'ASOPROYARIGUIES | Cacao de El Carmen de Chucurí, Santander',
+  description: 'Cacao de origen cultivado por las familias de El Carmen de Chucurí, Santander. Conoce nuestra tierra y cotiza directo con ASOPROYARIGUIES.',
   openGraph: {
-    title: 'ASOPROVARIGUIES | Cacao de origen Chucurí',
+    title: 'ASOPROYARIGUIES | Cacao de origen Chucurí',
     description: 'Del corazón de Santander, el cacao que enamora.',
     locale: 'es_CO',
     type: 'website',
@@ -22,7 +22,7 @@ export const viewport: Viewport = { themeColor: '#2B1810', colorScheme: 'light' 
 const organizationSchema = {
   '@context': 'https://schema.org',
   '@type': 'Organization',
-  name: 'ASOPROVARIGUIES',
+  name: 'ASOPROYARIGUIES',
   description: 'Asociación de productores de cacao de El Carmen de Chucurí, Santander, Colombia.',
   address: { '@type': 'PostalAddress', addressLocality: 'El Carmen de Chucurí', addressRegion: 'Santander', addressCountry: 'CO' },
 }
