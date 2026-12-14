@@ -18,7 +18,7 @@ export const products = [
   { name: "Cacao seleccionado premium", detail: "Granos escogidos con control de humedad y criterios de calidad para conservar sus mejores características.", image: "/cacao-montana.png", tags: ["Control de humedad", "Selección cuidadosa"] },
 ]
 
-export const processStages = [
+export const processStages: { title: string; copy: string; icon: string; image?: string; images?: string[]; alt?: string }[] = [
   { title: "Cosecha", copy: "Con tijera de podar y paciencia, las familias cortan la mazorca madura del árbol.", icon: "01", image: "/fotos/cosecha.webp", alt: "Un campesino sonriente corta una mazorca de cacao madura con tijeras de podar" },
   { title: "Fermentación", copy: "Las semillas reposan en cajones durante días. Aquí nace el aroma y el sabor.", icon: "02", image: "/fotos/fermentacion.webp", alt: "Granos de cacao con su pulpa blanca fermentando en cajones de madera cubiertos con hojas" },
   { title: "Secado", copy: "El sol de Santander seca el grano lentamente, cuidado a mano.", icon: "03", image: "/fotos/secado.webp", alt: "Un hombre remueve con un rastrillo los granos de cacao que se secan al sol sobre camas de madera" },
