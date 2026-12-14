@@ -153,3 +153,9 @@ html,body{overflow-x:clip;max-width:100%}
 .chat__hint{margin:0;padding:0 20px 14px;font-size:13px;color:#a2432c}
 @media(max-width:900px){.contact2__grid{grid-template-columns:1fr}.chat__body{height:260px}}
 @media(prefers-reduced-motion:reduce){.typing i{animation:none}}
+
+/* ===== Selección premium: evidencias de humedad y grano ===== */
+.journey__photos{display:grid;grid-template-columns:1fr 1fr;gap:14px;width:100%}
+.journey__photo--pair{height:min(48vh,420px);border-radius:100px 100px 22px 22px}
+.journey__photo--pair img{object-fit:cover}
+@media(max-width:760px){.journey__photos{gap:9px}.journey__photo--pair{height:26vh;min-height:180px;border-radius:76px 76px 16px 16px}}
