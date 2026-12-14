@@ -22,7 +22,7 @@ export default function Journey() {
       <AnimatePresence mode="wait">
         <motion.div key={idx} className="journey__stage" initial={{ opacity: 0, y: 28 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -20 }} transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}>
           <div className="journey__text"><div className="journey__num">{stage.icon}</div><h3>{stage.title}</h3><p>{stage.copy}</p></div>
-          <div className="journey__art">{stage.image ? <div className="journey__photo"><Image src={stage.image} alt={stage.alt} fill sizes="(max-width: 760px) 90vw, 44vw" priority={idx === 0} /></div> : <Art />}</div>
+          <div className="journey__art">{stage.image ? <div className="journey__photo"><Image src={stage.image} alt={stage.alt} fill sizes="(max-width: 760px) 90vw, 44vw" priority={idx === 0} /></div> : <Art />}{stage.inset && <figure className="journey__inset"><div><Image src={stage.inset.image} alt={stage.inset.alt} fill sizes="180px" /></div><figcaption>{stage.inset.label}</figcaption></figure>}</div>
         </motion.div>
       </AnimatePresence>
       <div><div className="journey__vine"><motion.i className="journey__vinefill" style={{ scaleX: fill }} /><motion.b className="journey__bean" style={{ left: bean }} /></div>

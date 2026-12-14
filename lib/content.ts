@@ -22,7 +22,7 @@ export const processStages = [
   { title: "Cosecha", copy: "Con tijera de podar y paciencia, las familias cortan la mazorca madura del árbol.", icon: "01", image: "/fotos/cosecha.webp", alt: "Un campesino sonriente corta una mazorca de cacao madura con tijeras de podar" },
   { title: "Fermentación", copy: "Las semillas reposan en cajones durante días. Aquí nace el aroma y el sabor.", icon: "02", image: "/fotos/fermentacion.webp", alt: "Granos de cacao con su pulpa blanca fermentando en cajones de madera cubiertos con hojas" },
   { title: "Secado", copy: "El sol de Santander seca el grano lentamente, cuidado a mano.", icon: "03", image: "/fotos/secado.webp", alt: "Un hombre remueve con un rastrillo los granos de cacao que se secan al sol sobre camas de madera" },
-  { title: "Selección", copy: "Cada grano se revisa para entregar solo calidad.", icon: "04", image: "/fotos/seleccion.webp", alt: "Una mujer revisa a mano los granos de cacao secos en una batea de bejuco" },
+  { title: "Selección", copy: "Cacao premium: escogido a mano y secado a máximo 7 % de humedad (norma NTC 1252).", icon: "04", image: "/fotos/premium-cacao.webp", alt: "Costal de fique lleno de granos de cacao secos", inset: { image: "/fotos/premium-humedad.webp", alt: "Medidor de humedad con granos de cacao marcando 6,7 %", label: "Humedad medida: 6,7 %" } },
   { title: "Empaque", copy: "Listo para viajar de nuestras montañas a tu mesa.", icon: "05", image: "/fotos/empaque.webp", alt: "Bolsa de cacao de origen en papel kraft sobre una mesa de madera, con costales de yute y granos de cacao" },
 ]
 
