@@ -9,9 +9,6 @@ import { ArrowLeft, ArrowRight, ArrowUpRight, Check, X } from "lucide-react"
 import { ASSOCIATION_EMAIL, MIRADOR_PHOTO, whatsappLink } from "@/lib/content"
 
 const galleryItems = [
-  { src: "/fotos/paisaje-neblina.webp", alt: "Cacaotales entre colinas verdes y neblina, con un río y casas campesinas al fondo", label: "Entre neblina y cacaotales", shape: "gallery-item--wide" },
-  { src: "/fotos/paisaje-rio.webp", alt: "Cultivo de cacao al amanecer con una finca y un río entre la vegetación", label: "Una finca junto al río", shape: "" },
-  { src: "/fotos/paisaje-atardecer.webp", alt: "Atardecer sobre las lomas de cacao, con un camino de tierra y casas de campo", label: "Atardecer en la finca", shape: "" },
   { src: "/fotos/mazorca-amarilla.webp", alt: "Una mano sostiene una mazorca de cacao amarilla y madura mientras unas tijeras de podar cortan su tallo", label: "Una mazorca lista para la cosecha", shape: "" },
   ...(MIRADOR_PHOTO ? [{ src: MIRADOR_PHOTO, alt: "Vista de El Carmen de Chucurí y sus montañas desde un mirador", label: "El Carmen de Chucurí desde el mirador", shape: "" }] : []),
 ]
