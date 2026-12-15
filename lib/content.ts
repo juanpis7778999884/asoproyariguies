@@ -4,6 +4,11 @@ export const ASSOCIATION_EMAIL = "correo@asoprovariguies.org"
 export const LOGO_SRC = "/logo-asoproyariguies.jpg"
 export const INSTAGRAM_URL = "https://www.instagram.com/" // REEMPLAZAR CON EL INSTAGRAM REAL
 
+// Foto del mirador de El Carmen de Chucurí (se muestra en la Galería).
+// Para activarla: sube la imagen a public/fotos/ y pon aquí su ruta, por ejemplo "/fotos/mirador-el-carmen.webp".
+// Mientras sea null, la Galería muestra un espacio reservado.
+export const MIRADOR_PHOTO: string | null = null
+
 export const navLinks = [
   { label: "Inicio", href: "#inicio" },
   { label: "Nuestra tierra", href: "#tierra" },
@@ -45,24 +50,24 @@ export const processStages: {
 }[] = [
   {
     title: "Cosecha",
-    copy: "Con tijera de podar y paciencia, las familias cortan la mazorca madura del árbol.",
+    copy: "Entre los cacaotales, las familias recorren cada árbol y cosechan a mano las mazorcas maduras, una por una.",
     icon: "01",
-    image: "/fotos/cosecha.webp",
-    alt: "Un campesino sonriente corta una mazorca de cacao madura con tijeras de podar",
+    image: "/fotos/cosecha-campesino.webp",
+    alt: "Un campesino con gorra azul revisa las mazorcas maduras de cacao entre las ramas del árbol durante la cosecha",
   },
   {
     title: "Fermentación",
-    copy: "Las semillas reposan en cajones durante días. Aquí nace el aroma y el sabor.",
+    copy: "Las semillas, aún envueltas en su pulpa, reposan en cajones durante días y se remueven mientras se controla su temperatura. Aquí nace el aroma y el sabor.",
     icon: "02",
-    image: "/fotos/fermentacion.webp",
-    alt: "Granos de cacao con su pulpa blanca fermentando en cajones de madera cubiertos con hojas",
+    image: "/fotos/fermentacion-granos.webp",
+    alt: "Una persona con guante mide con un termómetro la temperatura de los granos de cacao que fermentan en un cajón, mientras una pala de madera remueve la masa",
   },
   {
     title: "Secado",
-    copy: "El sol de Santander seca el grano lentamente, cuidado a mano.",
+    copy: "El sol de Santander seca el grano lentamente. Se extiende en capas y se remueve con rastrillo para que seque parejo, cuidado a mano.",
     icon: "03",
-    image: "/fotos/secado.webp",
-    alt: "Un hombre remueve con un rastrillo los granos de cacao que se secan al sol sobre camas de madera",
+    image: "/fotos/secado-sol.webp",
+    alt: "Granos de cacao extendidos al sol sobre una malla azul, con un rastrillo de madera usado para removerlos mientras se secan",
   },
   {
     title: "Selección premium",
