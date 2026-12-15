@@ -1,8 +1,8 @@
 
-export const WHATSAPP_NUMBER = "57XXXXXXXXXX"
+export const WHATSAPP_NUMBER = "573125006433"
 export const ASSOCIATION_EMAIL = "correo@asoprovariguies.org"
 export const LOGO_SRC = "/logo-asoproyariguies.jpg"
-export const INSTAGRAM_URL = "https://www.instagram.com/" // REEMPLAZAR CON EL INSTAGRAM REAL
+export const INSTAGRAM_URL = "https://www.instagram.com/asoproyariguies?evlk=cHZmb2hldHE1enBi" // REEMPLAZAR CON EL INSTAGRAM REAL
 
 // Foto del mirador de El Carmen de Chucurí (se muestra en la Galería).
 // Para activarla: sube la imagen a public/fotos/ y pon aquí su ruta, por ejemplo "/fotos/mirador-el-carmen.webp".
