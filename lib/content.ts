@@ -66,7 +66,7 @@ export const processStages: {
     title: "Secado",
     copy: "El sol de Santander seca el grano lentamente. Se extiende en capas y se remueve con rastrillo para que seque parejo, cuidado a mano.",
     icon: "03",
-    image: "/fotos/secado-sol.webp",
+    image: "/fotos/secado.jpeg",
     alt: "Granos de cacao extendidos al sol sobre una malla azul, con un rastrillo de madera usado para removerlos mientras se secan",
   },
   {
@@ -75,7 +75,7 @@ export const processStages: {
     icon: "04",
     images: [
       "/fotos/seleccion-humedad.jpeg",
-      "/fotos/seleccion-cacao.jpeg",
+      "/fotos/seleccion.jpeg",
     ],
     alt: "Control de humedad del cacao con medidor digital y granos de cacao seleccionados en saco de fique",
   },
