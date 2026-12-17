@@ -1,13 +1,13 @@
 
 export const WHATSAPP_NUMBER = "573125006433"
-export const ASSOCIATION_EMAIL = "correo@asoprovariguies.org"
+export const ASSOCIATION_EMAIL = "asoproyariguies@gmail.com"
 export const LOGO_SRC = "/logo-asoproyariguies.jpg"
 export const INSTAGRAM_URL = "https://www.instagram.com/asoproyariguies?evlk=cHZmb2hldHE1enBi" // REEMPLAZAR CON EL INSTAGRAM REAL
 
 // Foto del mirador de El Carmen de Chucurí (se muestra en la Galería).
 // Para activarla: sube la imagen a public/fotos/ y pon aquí su ruta, por ejemplo "/fotos/mirador-el-carmen.webp".
 // Mientras sea null, la Galería muestra un espacio reservado.
-export const MIRADOR_PHOTO: string | null = null
+export const MIRADOR_PHOTO: string | null = "/fotos/mirador.jpeg"
 
 export const navLinks = [
   { label: "Inicio", href: "#inicio" },
@@ -89,10 +89,10 @@ export const processStages: {
 ]
 
 export const placeholders = [
-  { label: "Familias productoras", value: null as number | null },
-  { label: "Hectáreas cultivadas", value: null as number | null },
-  { label: "Toneladas al año", value: null as number | null },
-  { label: "Años de tradición", value: null as number | null },
+  { label: "Familias cacaoteras (aprox.)", value: 3500 },
+  { label: "Hectáreas de cacao (más de)", value: 15000 },
+  { label: "Toneladas de cacao al año (aprox.)", value: 7500 },
+  { label: "Año de fundación de ASOPROYARIGUIES", value: 2021 },
 ]
 
 export function whatsappLink(message: string) {

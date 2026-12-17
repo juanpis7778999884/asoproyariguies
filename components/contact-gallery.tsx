@@ -10,7 +10,12 @@ import { ASSOCIATION_EMAIL, MIRADOR_PHOTO, whatsappLink } from "@/lib/content"
 
 const galleryItems = [
   { src: "/fotos/mazorca-amarilla.webp", alt: "Una mano sostiene una mazorca de cacao amarilla y madura mientras unas tijeras de podar cortan su tallo", label: "Una mazorca lista para la cosecha", shape: "" },
-  ...(MIRADOR_PHOTO ? [{ src: MIRADOR_PHOTO, alt: "Vista de El Carmen de Chucurí y sus montañas desde un mirador", label: "El Carmen de Chucurí desde el mirador", shape: "" }] : []),
+  ...(MIRADOR_PHOTO ? [{
+  src: MIRADOR_PHOTO,
+  alt: "Panorámica de El Carmen de Chucurí rodeado de montañas verdes",
+  label: "El Carmen de Chucurí, un pueblo que vive entre montañas",
+  shape: ""
+}] : []),
 ]
 
 const QUESTIONS = ["¿Dónde queda El Carmen de Chucurí?", "¿Cómo se cultiva el cacao?", "¿Quiénes son las familias productoras?", "Quiero dejar una sugerencia"]
@@ -54,7 +59,12 @@ export function ContactSection() {
         <ul className="contact2__cards">
           <li><a href={whatsappLink("Hola, ASOPROYARIGUIES.")} target="_blank" rel="noopener noreferrer"><b>WhatsApp</b><span>Escríbenos directo</span></a></li>
           <li><a href={`mailto:${EMAIL}`}><b>Correo</b><span>{EMAIL}</span></a></li>
-          <li><div><b>Ubicación</b><span>El Carmen de Chucurí, Santander</span></div></li>
+          <li>
+  <div>
+    <b>Compra y recepción de cacao</b>
+    <span>Calle 2 #1-35, El Carmen de Chucurí, Santander.</span>
+  </div>
+</li>
         </ul>
       </div>
       <div className="chat" role="region" aria-label="Chat con ASOPROYARIGUIES">
